@@ -248,6 +248,18 @@
             <div id="input-content" class="accordion-content open px-6 py-0 border-t border-ios-border dark:border-ios-darkBorder">
                 <!-- Using full width grids that expand on larger screens -->
                 <div class="py-6 flex flex-col gap-4">
+                    <!-- API KEY SECTION MOVED HERE -->
+                    <div class="w-full text-sm p-4 bg-blue-50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-900/30 rounded-2xl mb-2">
+                        <label class="block text-xs font-bold text-blue-600 dark:text-blue-400 mb-2 uppercase tracking-wide">0. API Key (Wajib untuk AI Generate)</label>
+                        <input type="password" id="gemini-api-key" placeholder="Masukkan Gemini API Key dari Google AI Studio..." class="w-full p-3 ios-input border border-ios-border dark:border-ios-darkBorder bg-white dark:bg-ios-darkInput dark:text-white outline-none focus:ring-2 focus:ring-blue-500 transition-all">
+                        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-2">Dapatkan API Key gratis di <a href="https://aistudio.google.com/" target="_blank" class="text-blue-500 hover:underline">Google AI Studio</a>. Key hanya disimpan lokal di browser Anda.</p>
+                        
+                        <div class="mt-4 pt-4 border-t border-blue-200 dark:border-blue-800/50 flex flex-col sm:flex-row items-center justify-between gap-3">
+                            <span class="text-xs font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wide text-center sm:text-left">Gunakan aplikasi versi Canvas jika tidak punya API Key:</span>
+                            <button onclick="window.open('https://share.gemini.google/nd381dC4czbG', '_blank')" class="px-4 py-2 text-xs font-bold text-white bg-purple-600 rounded-xl hover:bg-purple-700 transition-colors flex items-center gap-1 shadow-sm whitespace-nowrap"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg> Buka Versi Canvas</button>
+                        </div>
+                    </div>
+
                     <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
                         <div class="relative w-full">
                             <textarea id="input-topic" rows="4" class="w-full p-4 ios-input border border-ios-border dark:border-ios-darkBorder bg-ios-input dark:bg-ios-darkInput outline-none resize-y placeholder-gray-400 dark:text-white" placeholder="Ketik topik, ide, atau paste naskah (Slide 1..., Slide 2...) di sini..."></textarea>
@@ -288,9 +300,23 @@
             </button>
             <div id="setting-content" class="accordion-content open px-6 py-0 border-t border-ios-border dark:border-ios-darkBorder">
                 <div class="py-6 w-full">
-                    <div class="flex flex-wrap justify-between items-center mb-2 gap-2">
-                        <button onclick="window.open('https://share.gemini.google/nd381dC4czbG', '_blank')" class="px-4 py-2 text-xs font-bold text-white bg-purple-600 rounded-xl hover:bg-purple-700 transition-colors flex items-center gap-1 shadow-sm whitespace-nowrap"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg> Canvas</button>
-                        
+                    <!-- SECTION 1: ART STYLE (DIPINDAH KE PALING ATAS) -->
+                    <div class="setting-section-title mt-0 text-[#007AFF]" style="margin-top: 0;">I. Gaya Seni (Wajib Dipilih Pertama)</div>
+                    <div class="w-full mt-4 mb-8">
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="block text-gray-700 dark:text-gray-300 font-bold">Gaya Seni (Art Style)</label>
+                                <button type="button" onclick="autoSetSingle(this, 'set-style', 'art_style', 'STRING', 'Gaya visual atau art style')" class="text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/30 p-1 rounded transition-colors" title="Auto-Set Fitur Ini"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg></button>
+                            </div>
+                            <div class="flex gap-2">
+                                <select id="set-style" onchange="handleKustom(this)" class="w-full p-3 ios-input border border-ios-border dark:border-ios-darkBorder bg-ios-input dark:bg-ios-darkInput dark:text-white outline-none"></select>
+                                <input type="text" id="set-style-custom" class="hidden w-full p-3 ios-input border border-ios-border dark:border-ios-darkBorder bg-ios-input dark:bg-ios-darkInput dark:text-white outline-none" placeholder="Ketik gaya...">
+                            </div>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">Tentukan gaya seni terlebih dahulu atau gunakan ⚡(Auto-Set Individu) agar Global Auto-Set dapat meracik font & warna yang harmonis.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-end items-center mb-2 gap-2 border-t border-dashed border-gray-200 dark:border-ios-darkBorder pt-6">
                         <div class="flex gap-2">
                             <button onclick="resetSettings()" class="px-4 py-2 text-xs font-bold text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors whitespace-nowrap">Reset</button>
                             <button id="btn-auto-set" onclick="autoSetSettings()" class="px-4 py-2 text-xs font-bold text-white bg-[#007AFF] rounded-xl hover:bg-[#0056b3] transition-colors flex items-center gap-1 shadow-sm whitespace-nowrap"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg> Global Auto-Set AI</button>
@@ -318,31 +344,6 @@
                             <button onclick="deleteSettingsProfile()" class="px-3 py-2.5 text-xs font-bold text-red-500 bg-red-50 dark:bg-red-900/30 hover:bg-red-100 dark:hover:bg-red-900/50 rounded-xl transition-colors shadow-sm flex-shrink-0" title="Hapus Profil">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                             </button>
-                        </div>
-                    </div>
-
-                    <!-- API KEY SECTION -->
-                    <div class="setting-section-title mt-4 text-blue-500 dark:text-blue-400">0. API Key (Wajib untuk AI Generate)</div>
-                    <div class="w-full text-sm mb-8">
-                        <div>
-                            <input type="password" id="gemini-api-key" placeholder="Masukkan Gemini API Key dari Google AI Studio..." class="w-full p-3 ios-input border border-ios-border dark:border-ios-darkBorder bg-ios-input dark:bg-ios-darkInput dark:text-white outline-none">
-                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">Dapatkan API Key gratis di <a href="https://aistudio.google.com/" target="_blank" class="text-blue-500 hover:underline">Google AI Studio</a>. Key hanya disimpan lokal di browser Anda.</p>
-                        </div>
-                    </div>
-                    
-                    <!-- SECTION 1: ART STYLE -->
-                    <div class="setting-section-title text-[#007AFF]">I. Gaya Seni (Wajib Dipilih Pertama)</div>
-                    <div class="w-full mt-4 mb-8">
-                        <div>
-                            <div class="flex justify-between items-center mb-2">
-                                <label class="block text-gray-700 dark:text-gray-300 font-bold">Gaya Seni (Art Style)</label>
-                                <button type="button" onclick="autoSetSingle(this, 'set-style', 'art_style', 'STRING', 'Gaya visual atau art style')" class="text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/30 p-1 rounded transition-colors" title="Auto-Set Fitur Ini"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg></button>
-                            </div>
-                            <div class="flex gap-2">
-                                <select id="set-style" onchange="handleKustom(this)" class="w-full p-3 ios-input border border-ios-border dark:border-ios-darkBorder bg-ios-input dark:bg-ios-darkInput dark:text-white outline-none"></select>
-                                <input type="text" id="set-style-custom" class="hidden w-full p-3 ios-input border border-ios-border dark:border-ios-darkBorder bg-ios-input dark:bg-ios-darkInput dark:text-white outline-none" placeholder="Ketik gaya...">
-                            </div>
-                            <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">Tentukan gaya seni terlebih dahulu atau gunakan ⚡(Auto-Set Individu) agar Global Auto-Set dapat meracik font & warna yang harmonis.</p>
                         </div>
                     </div>
 
@@ -512,7 +513,7 @@
                                 <button type="button" onclick="autoSetSingle(this, 'set-negative-prompt', 'negative_prompt', 'STRING', 'Hal yang dihindari di gambar')" class="text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/30 p-1 rounded transition-colors" title="Auto-Set Fitur Ini"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg></button>
                             </div>
                             <div class="relative w-full">
-                                <textarea id="set-negative-prompt" rows="3" class="w-full p-4 pr-10 ios-input border border-ios-border dark:border-ios-darkBorder bg-ios-input dark:bg-ios-darkInput outline-none resize-y dark:text-white">SEMUA BENTUK MATA, HIDUNG, MULUT PADA MANUSIA MAUPUN HEWAN/BINATANG/BONEKA. DILARANG ADA TITIK MATA, GARIS MATA, ATAU MATA TERPEJAM PADA HEWAN. RAMBUT WANITA, LEHER WANITA, LENGAN WANITA, BETIS WANITA. WATER SPLASHES, PERCIKAN AIR DI SEKITAR TEKS, MAGIC DUST, SPARKLES, GLOWING DUST.</textarea>
+                                <textarea id="set-negative-prompt" rows="3" class="w-full p-4 pr-10 ios-input border border-ios-border dark:border-ios-darkBorder bg-ios-input dark:bg-ios-darkInput outline-none resize-y dark:text-white">SEMUA BENTUK MATA, HIDUNG, MULUT PADA MANUSIA MAUPUN HEWAN/BINATANG/BONEKA. DILARANG ADA TITIK MATA, GARIS MATA, ATAU MATA TERPEJAM PADA HEWAN (ANJING, KUDA, KUCING, BURUNG DLL). RAMBUT WANITA, LEHER WANITA, LENGAN WANITA, BETIS WANITA. WATER SPLASHES, PERCIKAN AIR DI SEKITAR TEKS, MAGIC DUST, SPARKLES, GLOWING DUST. CELENGAN BABI, TABUNGAN BENTUK BABI, LAMBANG AGAMA SELAIN AGAMA ISLAM.</textarea>
                                 <button onclick="document.getElementById('set-negative-prompt').value=''" class="absolute top-3 right-3 text-gray-400 hover:text-red-500 p-1" title="Clear All"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
                             </div>
                         </div>
@@ -2129,7 +2130,7 @@
             document.getElementById('set-logo-filename').value = '';
             document.getElementById('input-negative-words').value = '';
             
-            document.getElementById('set-negative-prompt').value = 'SEMUA BENTUK MATA, HIDUNG, MULUT PADA MANUSIA MAUPUN HEWAN/BINATANG/BONEKA. DILARANG ADA TITIK MATA, GARIS MATA, ATAU MATA TERPEJAM PADA HEWAN. RAMBUT WANITA, LEHER WANITA, LENGAN WANITA, BETIS WANITA. WATER SPLASHES, PERCIKAN AIR DI SEKITAR TEKS, MAGIC DUST, SPARKLES, GLOWING DUST.';
+            document.getElementById('set-negative-prompt').value = 'SEMUA BENTUK MATA, HIDUNG, MULUT PADA MANUSIA MAUPUN HEWAN/BINATANG/BONEKA. DILARANG ADA TITIK MATA, GARIS MATA, ATAU MATA TERPEJAM PADA HEWAN (ANJING, KUDA, KUCING, BURUNG DLL). RAMBUT WANITA, LEHER WANITA, LENGAN WANITA, BETIS WANITA. WATER SPLASHES, PERCIKAN AIR DI SEKITAR TEKS, MAGIC DUST, SPARKLES, GLOWING DUST. CELENGAN BABI, TABUNGAN BENTUK BABI, LAMBANG AGAMA SELAIN AGAMA ISLAM.';
             handleCharacterChange(document.getElementById('set-character'));
             
             const subFooterRadio = document.querySelector('input[name="use-sub-footer"][value="Tidak"]');
@@ -2222,7 +2223,7 @@ User telah menetapkan Gaya Seni (Art Style): "${currentArtStyle}".
 
 Tugas Anda memprediksi dan memberikan nilai untuk SEMUA pengaturan aplikasi secara cerdas.
 ATURAN MUTLAK KETAT (WAJIB DIPATUHI):
-1. EKSTRAKSI INPUT USER (PRIORITAS TERTINGGI): Jika user spesifik menyebutkan permintaan nilai di inputnya (misal: "username @imapro", "logo Tiktok", "file logo sponsor.png di kanan atas", "jumlah slide 8", "karakter wanita", "ratio 16:9", dll), Anda WAJIB EKSTRAK DAN MENGIKUTI ARAHAN USER TERSEBUT TANPA KECUALI.
+1. EKSTRAKSI INPUT USER (PRIORITAS TERTINGGI): Jika user spesifik menyebutkan permintaan nilai di inputnya (misal: "jumlah slide 8", "karakter wanita", "ratio 16:9", dll), Anda WAJIB EKSTRAK DAN MENGIKUTI ARAHAN USER TERSEBUT TANPA KECUALI.
 2. ADAPTASI FONT, EFEK & PATCH DENGAN ART STYLE (SANGAT PENTING - WAJIB BACA!):
    Anda WAJIB MENCIPTAKAN KESELARASAN 100% antara Tipografi, Efek, dan Patch dengan Gaya Seni (Art Style) yang sedang aktif ("${currentArtStyle}").
    - FONT & EFEK HEADER: Wajib paling relevan dan matching dengan Style Art. Misalnya Style Art Knit, maka carikan Font Header yang cocok dengan Style Art Knit, lalu carikan Efek Font Header yang cocok untuk Knit (misalnya efeknya "3D Knitted Wool Texture").
@@ -2243,8 +2244,7 @@ REFERENSI OPSI BAWAAN SISTEM:
 - Format Body: DENGAN POINT-POINT, DENGAN POINT-POINT (IKON REPRESENTATIF), TANPA POINT-POINT
 - Alignment: RATA KIRI, RATA TENGAH, RATA KANAN
 - Patch Footer: Tanpa Patch (Teks Transparan), Pill Hollow Capsule, Kotak Minimalis, Rounded Rectangle, Pita/ Ribbon
-- Posisi Footer: Tengah Bawah (Bottom Center), Kiri Bawah (Bottom Left), Kanan Bawah (Bottom Right), Tengah Atas (Top Center)
-- Posisi File Logo: Tanpa File Logo, Pojok Kiri Atas, Pojok Kanan Atas, Pojok Kiri Bawah, Pojok Kanan Bawah, Tengah Atas`;
+- Posisi Footer: Tengah Bawah (Bottom Center), Kiri Bawah (Bottom Left), Kanan Bawah (Bottom Right), Tengah Atas (Top Center)`;
 
                 const schemaProps = {
                     "jumlah_slide": { "type": "INTEGER", "description": "Ekstrak jumlah slide jika disebutkan" },
@@ -2268,11 +2268,7 @@ REFERENSI OPSI BAWAAN SISTEM:
                     "alignment": { "type": "STRING", "description": "Rata kiri/tengah/kanan" },
                     "patch_footer": { "type": "STRING" },
                     "footer_position": { "type": "STRING" },
-                    "pt_footer": { "type": "INTEGER" },
-                    "watermark_logos": { "type": "STRING", "description": "Ekstrak teks logo sosmed (cth: Instagram, Tiktok) jika ada" },
-                    "watermark_username": { "type": "STRING", "description": "Ekstrak username akun (cth: @katasirah) jika ada" },
-                    "logo_filename": { "type": "STRING", "description": "Ekstrak nama file lampiran logo (cth: logo.png) jika ada" },
-                    "logo_position": { "type": "STRING", "description": "Posisi file logo jika disebutkan, jika tidak ada biarkan 'Tanpa File Logo'" }
+                    "pt_footer": { "type": "INTEGER" }
                 };
 
                 const result = await callGeminiAPI(promptText, schemaProps);
@@ -2296,8 +2292,7 @@ REFERENSI OPSI BAWAAN SISTEM:
                         'set-bodyformat': config.body_format,
                         'set-alignment': config.alignment,
                         'set-patch-footer': config.patch_footer,
-                        'set-footer-position': config.footer_position,
-                        'set-logo-position': config.logo_position
+                        'set-footer-position': config.footer_position
                     };
 
                     for (const [id, val] of Object.entries(mapString)) {
@@ -2316,10 +2311,6 @@ REFERENSI OPSI BAWAAN SISTEM:
                     if (config.pt_header) document.getElementById('set-pt-header').value = String(config.pt_header).replace(/[^0-9]/g, '');
                     if (config.pt_body) document.getElementById('set-pt-body').value = String(config.pt_body).replace(/[^0-9]/g, '');
                     if (config.pt_footer) document.getElementById('set-pt-footer').value = String(config.pt_footer).replace(/[^0-9]/g, '');
-                    
-                    if (config.watermark_username) document.getElementById('set-watermark-username').value = config.watermark_username;
-                    if (config.watermark_logos) document.getElementById('set-watermark-logos').value = config.watermark_logos;
-                    if (config.logo_filename) document.getElementById('set-logo-filename').value = config.logo_filename;
 
                     handleCharacterChange(document.getElementById('set-character'));
                     showToast("✅ AI Auto-Set Berhasil & Mematuhi Input!");
@@ -2772,6 +2763,7 @@ ${commonPromptRules}`;
             if (useSubFooter && subFooterText) {
                 let showS1 = false;
                 if (subFooterDisplay === 'Di Semua Slide') showS1 = true;
+                else if (subFooterDisplay === 'Khusus Slide Terakhir' && slides === 1) showS1 = true;
                 else if (subFooterDisplay !== 'Di Semua Slide' && subFooterDisplay !== 'Khusus Slide Terakhir') showS1 = true; // KUSTOM: Tampilkan default, biarkan user hapus jika tidak perlu
                 
                 if (showS1) sfNaskahS1 = `\nSUB FOOTER (${subFooterPosition}, TANPA PATCH): ${subFooterText}`;
@@ -2815,11 +2807,21 @@ Make the aspect ratio ${ratio}`;
                 const isLast = slideNum === slides;
                 const sTitle = `[Kartu ${slideNum}] - Slide ${slideNum} ${isLast ? '(CTA & FLKS)' : ''}`;
 
+                let sfNaskah = "";
+                if (useSubFooter && subFooterText) {
+                    let showSi = false;
+                    if (subFooterDisplay === 'Di Semua Slide') showSi = true;
+                    else if (subFooterDisplay === 'Khusus Slide Terakhir' && isLast) showSi = true;
+                    else if (subFooterDisplay !== 'Di Semua Slide' && subFooterDisplay !== 'Khusus Slide Terakhir') showSi = true; // KUSTOM
+                    
+                    if (showSi) sfNaskah = `\nSUB FOOTER (${subFooterPosition}, TANPA PATCH): ${subFooterText}`;
+                }
+
                 let siNaskah = "";
                 if (isCustomScript) {
-                    siNaskah = `NASKAH:\nCUSTOM TEXT: ${sData.body.replace(/\n/g, ' ')}\nFOOTER: Fixed ${patchFooter} at ${posFooter} containing ${rawLogos} icon ${wtUser} | ${slideNum}/${slides}`;
+                    siNaskah = `NASKAH:\nCUSTOM TEXT: ${sData.body.replace(/\n/g, ' ')}\nFOOTER: Fixed ${patchFooter} at ${posFooter} containing ${rawLogos} icon ${wtUser} | ${slideNum}/${slides}${sfNaskah}`;
                 } else {
-                    siNaskah = `NASKAH:\nHEADER: ${sData.header}\nBODY: ${sData.body}\nFOOTER: Fixed ${patchFooter} at ${posFooter} containing ${rawLogos} icon ${wtUser} | ${slideNum}/${slides}`;
+                    siNaskah = `NASKAH:\nHEADER: ${sData.header}\nBODY: ${sData.body}\nFOOTER: Fixed ${patchFooter} at ${posFooter} containing ${rawLogos} icon ${wtUser} | ${slideNum}/${slides}${sfNaskah}`;
                 }
 
                 const sContent = `@createimage
@@ -2860,35 +2862,59 @@ Make the aspect ratio ${ratio}`;
             saveActiveOutput();
         }
 
-        async function copyText(btn, index) {
+        async function copyToClipboard(text, successMsg) {
             try {
-                const text = currentOutputBlocks[index].content;
-                await navigator.clipboard.writeText(text);
-                showToast(`Block ${index + 1} Copied!`);
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                    showToast(successMsg);
+                    return;
+                }
             } catch (err) {
-                const textArea = document.createElement("textarea");
-                textArea.value = currentOutputBlocks[index].content;
-                document.body.appendChild(textArea);
+                console.warn("Clipboard API failed, trying fallback...", err);
+            }
+
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-9999px";
+            textArea.style.top = "0";
+            document.body.appendChild(textArea);
+            
+            const isIOS = navigator.userAgent.match(/ipad|iphone/i);
+            if (isIOS) {
+                const range = document.createRange();
+                range.selectNodeContents(textArea);
+                const selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+                textArea.setSelectionRange(0, 999999);
+            } else {
                 textArea.select();
-                try { document.execCommand('copy'); showToast(`Block ${index + 1} Copied (Fallback)!`); } catch (e) { }
+            }
+
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showToast(`${successMsg} (Fallback)`);
+                } else {
+                    showToast("❌ Gagal menyalin teks.");
+                }
+            } catch (err) {
+                showToast("❌ Gagal menyalin teks.");
+            } finally {
                 document.body.removeChild(textArea);
             }
+        }
+
+        async function copyText(btn, index) {
+            const text = currentOutputBlocks[index].content;
+            await copyToClipboard(text, `Block ${index + 1} Copied!`);
         }
 
         async function copyAllBlocks() {
             if (currentOutputBlocks.length === 0) return;
             const fullText = currentOutputBlocks.map(b => b.content).join('\n\n---\n\n');
-            try {
-                await navigator.clipboard.writeText(fullText);
-                showToast("All Blocks Copied!");
-            } catch (err) {
-                 const textArea = document.createElement("textarea");
-                textArea.value = fullText;
-                document.body.appendChild(textArea);
-                textArea.select();
-                try { document.execCommand('copy'); showToast(`All Blocks Copied (Fallback)!`); } catch (e) { }
-                document.body.removeChild(textArea);
-            }
+            await copyToClipboard(fullText, "All Blocks Copied!");
         }
 
         function saveBlock(index) {
@@ -2999,31 +3025,13 @@ Make the aspect ratio ${ratio}`;
         async function copySavedText(elementId) {
             const el = document.getElementById(elementId);
             if(!el) return;
-            try {
-                await navigator.clipboard.writeText(el.value);
-                showToast("Text Copied!");
-            } catch(e) {
-                el.select();
-                document.execCommand('copy');
-                showToast("Text Copied (Fallback)!");
-            }
+            await copyToClipboard(el.value, "Text Copied!");
         }
 
         async function copyGroup(bIdx) {
             const bundle = savedData[currentSavedTab][bIdx];
             const text = bundle.blocks.map(b => b.content).join('\n\n---\n\n');
-            try {
-                await navigator.clipboard.writeText(text);
-                showToast("Group Copied!");
-            } catch(e) {
-                const textArea = document.createElement("textarea");
-                textArea.value = text;
-                document.body.appendChild(textArea);
-                textArea.select();
-                document.execCommand('copy');
-                document.body.removeChild(textArea);
-                showToast("Group Copied (Fallback)!");
-            }
+            await copyToClipboard(text, "Group Copied!");
         }
 
         function deleteGroup(bIdx) {
