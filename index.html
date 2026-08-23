@@ -2804,7 +2804,8 @@ Kembalikan wajib dalam format JSON array sesuai skema yang diminta.`;
 5. SPESIFIKASI KARAKTER (WAJIB diterjemahkan ke dalam bahasa Inggris dan dimasukkan ke dalam prompt jika nilainya bukan 'Tanpa Karakter'):
 ${charDetails}
 6. ATURAN WAJIB SYARIAT HEWAN (EXTREME WARNING): Jika di dalam gambar ada hewan/binatang/boneka apapun jenisnya, Anda WAJIB mendeskripsikan secara eksplisit bahwa ia "completely faceless [animal] with a smooth featureless blank head, zero facial features, absolutely no eyes, no nose, no mouth".
-7. INTEGRASI TEKS KE DALAM GAMBAR (WAJIB): Di dalam 'image_prompt', WAJIB JELASKAN SECARA EKSPLISIT deskripsi tata letak tipografi yang melayang (floating). Masukkan tulisan Header/Body sesuai naskah ke dalam prompt gambar. Contoh penulisan di dalam prompt AI: "Floating in the spacious negative space is the header text '[NASKAH HEADER]' rendered in ${effectHeader} typography. Floating below is the body text '[NASKAH BODY]' in ${effectBody} text. Clean background. Fixed ${patchFooter} at ${posFooter} containing ${wtLogos} ${wtUser} | [NOMOR SLIDE]/${slides}".
+7. INTEGRASI TEKS KE DALAM GAMBAR (WAJIB): Di dalam 'image_prompt', WAJIB JELASKAN SECARA EKSPLISIT deskripsi tata letak tipografi yang melayang (floating). Masukkan tulisan Header/Body sesuai naskah ke dalam prompt gambar.
+   * Format Teks: "Floating in the spacious negative space is the header text '[NASKAH HEADER]' rendered in ${fontHeader} font with ${effectHeader} effect. Floating below is the body text '[NASKAH BODY]' in ${fontBody} font with ${effectBody} effect. Clean background. Fixed ${patchFooter} at ${posFooter} featuring ${fontFooter} font with ${effectFooter} effect containing ${wtLogos} ${wtUser} | [NOMOR SLIDE]/${slides}".
 8. SUFFIX WAJIB: SETIAP prompt WAJIB diakhiri dengan instruksi absolut: "Faceless completely blank face area for ALL humans AND animals/creatures, no eyes, aspect ratio ${ratio}, seamless floating text concept, full bleed edge-to-edge background, abundant 140px negative margin space at all borders for seamless text insertion."
 9. SUB FOOTER RULE: Jika di instruksi NASKAH terdapat teks "SUB FOOTER", Anda WAJIB menyertakan deskripsi letaknya secara eksplisit (${subFooterPosEN}) di dalam prompt gambar. PENTING: Sub Footer TIDAK BOLEH memakai Patch/Wadah (wajib berupa teks transparan yang menyatu dengan background).`;
 
@@ -2877,6 +2878,56 @@ ${commonPromptRules}`;
                 s1Naskah = `NASKAH:\nHEADER: ${s1Data.header}\n${s1Data.body ? `SUB-HEADER: ${s1Data.body}\n` : ''}FOOTER: Fixed ${patchFooter} at ${posFooter} containing ${rawLogos} icon ${wtUser} | 1/${slides}${sfNaskahS1}`;
             }
 
+            // Fungsi pembantu untuk mengekstrak deskripsi visual font dari modul
+            function getFontVisualDescription(fontName) {
+                // Mapping deskripsi utama dari Modul Typography Library (MODUL 5)
+                const fontDescriptions = {
+                    "FONT 1. Friendly Rounded Handwritten": "Friendly rounded handwritten typography, premium casual monoline handwriting, storybook-inspired lettering, warm handcrafted visual identity, approachable educational typography, modern handwritten aesthetic, organic human-written appearance.",
+                    "FONT 2. Soft Brush Handwriting": "Soft dry-brush handwritten typography, premium artistic brush lettering, modern handcrafted brush script, expressive painterly handwriting, elegant casual brush typography, organic ink-brush visual identity.",
+                    "FONT 3. Modern Editorial Serif": "Modern editorial serif typography, premium high-contrast serif lettering, refined luxury publishing aesthetic, timeless editorial design, sophisticated magazine-inspired typography.",
+                    "FONT 4. Humanist Sans": "Modern humanist sans-serif typography, premium human-centered sans lettering, contemporary editorial sans-serif, refined minimalist typography, clean professional visual identity.",
+                    "FONT 5. Geometric Sans": "Modern geometric sans-serif typography, premium bold display lettering, precision-built geometric typography, contemporary minimalist headline typeface, clean Swiss-inspired typography.",
+                    "FONT 6. Rounded Sans": "Modern rounded sans-serif typography, premium soft geometric lettering, friendly contemporary sans-serif, approachable minimalist typography, clean rounded display typeface.",
+                    "FONT 7. Storybook Typography": "Premium storybook display typography, whimsical children's book lettering, handcrafted editorial display font, magical illustrated typography, modern fairy tale title lettering.",
+                    "FONT 8. Notebook Handwriting": "Premium notebook handwriting typography, authentic handwritten note lettering, clean academic handwriting, modern study journal typography, natural ballpoint handwriting aesthetic.",
+                    "FONT 9. Premium Calligraphy": "Premium modern calligraphy typography, elegant luxury script lettering, refined handwritten calligraphy, sophisticated wedding-style typography, flowing artistic script.",
+                    "FONT 10. Modern Script": "Modern elegant script typography, contemporary signature lettering, premium flowing script, refined handwritten display typography, minimalist luxury script.",
+                    "FONT 11. Vintage Sign Painting": "Vintage sign painting typography, handcrafted retro display lettering, classic storefront signage, traditional hand-painted typography, nostalgic advertising lettering.",
+                    "FONT 12. Chalkboard": "Premium chalkboard typography, authentic classroom chalk lettering, handcrafted educational display font, realistic white chalk handwriting, traditional blackboard typography.",
+                    "FONT 13. Pencil Sketch": "Premium pencil sketch typography, realistic graphite handwritten lettering, hand-drawn sketchbook typography, artistic draft lettering, natural HB pencil writing.",
+                    "FONT 14. Ink Pen": "Premium ink pen handwriting typography, elegant fountain pen lettering, refined journal handwriting, classic ink manuscript typography, authentic handwritten editorial lettering.",
+                    "FONT 15. Comic Friendly": "Premium comic-friendly display typography, modern cartoon lettering, expressive comic book title font, playful educational typography, rounded comic display lettering.",
+                    "FONT 16. Children's Book": "Premium children's book typography, whimsical illustrated display lettering, storybook publishing typography, playful educational title font, warm handcrafted children's lettering.",
+                    "FONT 17. Scandinavian Minimal": "Premium Scandinavian minimalist typography, clean Nordic editorial lettering, modern minimalist sans-serif, elegant lifestyle magazine typography, refined architectural typography.",
+                    "FONT 18. Japanese Lifestyle": "Premium Japanese lifestyle typography, modern Japanese editorial lettering, minimalist Zen-inspired display font, refined Muji-inspired typography, elegant Japanese magazine aesthetic.",
+                    "FONT 19. Luxury Magazine": "Premium luxury magazine typography, high-end editorial display lettering, sophisticated fashion magazine typography, modern luxury publishing aesthetic, elegant premium branding typography.",
+                    "FONT 20. Cozy Journal": "Premium cozy journal typography, warm handwritten editorial lettering, aesthetic diary-inspired typography, modern journal display font, soft lifestyle handwriting.",
+                    "FONT 21. Bold Condensed Display": "Premium bold condensed display typography, high-impact headline lettering, modern poster typography, cinematic blockbuster title font, powerful editorial display type.",
+                    "FONT 22. Elegant Slab Serif": "Premium elegant slab serif typography, contemporary slab-serif display lettering, bold editorial serif, refined modern heritage typography, premium publishing slab serif.",
+                    "FONT 23. Minimal Monospace": "Premium minimalist monospace typography, modern coding-inspired lettering, clean technical display font, contemporary developer typography, structured terminal aesthetic.",
+                    "FONT 24. Art Deco Display": "Premium Art Deco display typography, luxurious 1920s-inspired lettering, geometric decorative typography, elegant Gatsby-era display font, sophisticated vintage luxury lettering.",
+                    "FONT 25. Retro Groovy": "Premium retro groovy typography, 1970s-inspired bold display lettering, psychedelic vintage typography, rounded bubble display font, nostalgic retro branding lettering.",
+                    "FONT 26. Pixel Retro Gaming": "Premium pixel typography, retro gaming display font, 8-bit arcade lettering, nostalgic pixel-art typography, classic video game title font, pixel-perfect digital lettering.",
+                    "FONT 27. Futuristic Tech Display": "Premium futuristic technology typography, sci-fi display lettering, AI-inspired geometric display font, cyber-modern typography, advanced digital interface lettering.",
+                    "FONT 28. Blackletter Gothic": "Premium blackletter typography, Gothic manuscript lettering, medieval calligraphic display font, Old English typography, historical illuminated manuscript lettering.",
+                    "FONT 29. Elegant Art Nouveau": "Premium Art Nouveau typography, elegant organic display lettering, flowing botanical-inspired typography, decorative luxury editorial font, refined Belle Époque lettering.",
+                    "FONT 30. Luxury Signature Script": "Premium luxury signature script typography, elegant handwritten signature lettering, modern luxury branding script, refined fashion editorial signature, sophisticated monoline script.",
+                    "FONT 31. Brush Street Typography": "Premium brush street typography, energetic dry-brush display lettering, expressive urban brush font, handcrafted bold brush typography, modern street poster lettering."
+                };
+                
+                // Cari kecocokan (bisa partial match)
+                for (const key in fontDescriptions) {
+                    if (fontName.includes(key) || key.includes(fontName)) {
+                        return fontDescriptions[key];
+                    }
+                }
+                return fontName; // Kembalikan nama aslinya jika tidak ditemukan
+            }
+
+            const headerDesc = getFontVisualDescription(fontHeader);
+            const bodyDesc = getFontVisualDescription(fontBody);
+            const footerDesc = getFontVisualDescription(fontFooter);
+
             const s1Content = `@createimage
 [GLOBAL CONFIGURATION]
 - SPECS: Aspect Ratio ${ratio}, Safe Margin 140px.
@@ -2885,7 +2936,10 @@ ${commonPromptRules}`;
 - KONSEP VISUAL: ${styleConcept}
 - CHARACTER SPECIFICATION: ${charFormatted}. Completely blank featureless face without any eyes, dots, or facial expression (STRICT FACELESS).
 - COLOR PALETTE: ${paletteExpanded}.
-- TYPOGRAPHY: Header (${fontHeader}, ${effectHeader}) | Body (${fontBody}, ${effectBody}, ${bodyFmt}) | Footer (${fontFooter}, ${patchFooter} at ${posFooter}).
+- TYPOGRAPHY VISUALS:
+  * Header: Font [${fontHeader}] with effect [${effectHeader}]. (Visual: ${headerDesc})
+  * Body: Font [${fontBody}] with effect [${effectBody}]. (Visual: ${bodyDesc})
+  * Footer: Font [${fontFooter}] with effect [${effectFooter}]. (Visual: ${footerDesc})
 ${useSubFooter && subFooterText ? `- SUB FOOTER: ${subFooterPosEN}, transparent text without patch.\n` : ''}- LAYOUT: Full bleed edge-to-edge canvas with 140px safe margin, floating seamless text.
 ${fileLogoInstruction ? fileLogoInstruction + '\n' : ''}- SYARIAT RULES: No real eyes, no face features for humans & animals. Woman must cover chest & arms.
 ${negativePrompt ? '- NEGATIVE PROMPT: ' + negativePrompt : ''}
@@ -2929,6 +2983,10 @@ Make the aspect ratio ${ratio}`;
 [SLIDE ${slideNum}] ${isLast ? ' - SLIDE PENUTUP (CALL TO ACTION / FLKS)' : ''}
 * SPECS: Aspect Ratio ${ratio}, FULL BLEED EDGE-TO-EDGE, Invisible Text Margin 140px.
 * STRICT UNIFORMITY: DILARANG MENGUBAH desain typography (Font Header, Font Body, Font Footer, dan Patch Footer) dari slide sebelumnya. Harus persis 100% SAMA! (TETAP PATUHI DYNAMIC FOOTER CONTRAST DAN ALIGNMENT GLOBAL).
+* TYPOGRAPHY VISUALS:
+  - Header: Font [${fontHeader}] with effect [${effectHeader}]. (Visual: ${headerDesc})
+  - Body: Font [${fontBody}] with effect [${effectBody}]. (Visual: ${bodyDesc})
+  - Footer: Font [${fontFooter}] with effect [${effectFooter}]. (Visual: ${footerDesc})
 * KONSEP VISUAL UTAMA: ${style} - ${styleConcept}
 ${negativePrompt ? '* NEGATIVE PROMPT: ' + negativePrompt : ''}${strictSyariatRule}
 * GEN AI PROMPT:
